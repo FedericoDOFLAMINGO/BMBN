@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Mi Princesita 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      background: black;
+    }
+
+    .fondo-animado {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      padding: 30px;
+      border-radius: 20px;
+      width: 360px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      animation: fadeIn 2s ease;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    p {
+      color: #333;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-top: 15px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .mensaje {
+      position: absolute;
+      color: white;
+      font-weight: bold;
+      font-size: 20px;
+      text-shadow: 0 0 10px black;
+      animation: aparecer 4s ease forwards;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .oculto {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255,255,255,0.95);
+      color: #333;
+      padding: 25px;
+      border-radius: 20px;
+      display: none;
+      text-align: center;
+      z-index: 4;
+      width: 380px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      animation: fadeIn 1s ease;
+    }
+
+    .oculto img {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 15px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -60%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes aparecer {
+      0% { opacity: 0; transform: scale(0.5); }
+      30% { opacity: 1; transform: scale(1.1); }
+      100% { opacity: 0; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="fondo-animado">
+  <video autoplay muted loop style="width:100%; height:100%; object-fit:cover;">
+    <source src="Fondo.mp4" type="video/mp4">
+  </video>
+</div>
+
+<div class="card">
+  <h1>💖 Para Ti 💖</h1>
+  <p>
+    Mi amor, mi niña linda, mi princesita hermosa... 💕<br><br>
+    Siempre te voy a querer, eres todo en mi mente y mi corazón.
+    Nunca sales de mis pensamientos.
+  </p>
+
+  <button onclick="mostrarMensaje()">💌 Ver carta secreta</button>
+</div>
+
+<div class="oculto" id="mensajeOculto">
+  <h2>💖 Carta secreta 💖</h2>
+  <p>
+    Siempre te quiero mi amorcito linda 💖<br><br>
+    Mi niña hermosa, mi eternidad ✨<br><br>
+    No hay palabras suficientes para decir lo mucho que significas para mí,
+    eres lo mejor que tengo y lo que siempre voy a cuidar.<br><br>
+    Te quiero muchooo mi MegaBombón 💘
+  </p>
+
+  <img src="MB.jpeg" alt="imagen especial">
+</div>
+
+<!-- AUDIO CORREGIDO -->
+<audio id="musica" loop>
+  <source src="canc.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const mensajes = [
+    "Te amo 💖",
+    "Te quiero 💕",
+    "Mi niña especial",
+    "Mi princesita hermosa",
+    "Mi amorcito por siempre",
+    "Eres mi todo ✨",
+    "Siempre pienso en ti 💭"
+  ];
+
+  function createMensaje() {
+    const msg = document.createElement('div');
+    msg.classList.add('mensaje');
+    msg.innerHTML = mensajes[Math.floor(Math.random() * mensajes.length)];
+    msg.style.left = Math.random() * 80 + 'vw';
+    msg.style.top = Math.random() * 80 + 'vh';
+    document.body.appendChild(msg);
+
+    setTimeout(() => {
+      msg.remove();
+    }, 4000);
+  }
+
+  function mostrarMensaje() {
+    const carta = document.getElementById('mensajeOculto');
+    const musica = document.getElementById('musica');
+
+    carta.style.display = 'block';
+
+    if (musica.paused) {
+      musica.play().catch(() => {
+        console.log("El navegador bloqueó el audio");
+      });
+    }
+  }
+
+  setInterval(createMensaje, 1200);
+</script>
+
+</body>
+</html>
